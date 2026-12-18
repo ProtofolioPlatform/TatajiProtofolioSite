@@ -72,12 +72,38 @@ summary::-webkit-details-marker{display:none}
 @media (max-width:860px){.nav{display:none}#site-header .pill{margin-left:auto}}
 @media (max-width:420px){.brand .nm span{display:none}}
 
+/* mobile menu (only where the section links are hidden) */
+.menu-btn{display:none;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--ink-2);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:pointer;align-items:center;justify-content:center;margin-left:-12px}
+.menu-btn svg{width:20px;height:20px}
+@media (max-width:860px){.menu-btn{display:inline-flex}}
+@keyframes menuIn{0%{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+#mobile-menu{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:0 22px 32px;background:rgba(0,0,0,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);overflow-y:auto;animation:menuIn .35s var(--ease) both}
+#mobile-menu[hidden]{display:none}
+#mobile-menu .mm-top{height:var(--header);flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+#mobile-menu .mm-title{font:500 12.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+#mobile-menu .mm-close{margin:0}
+#mobile-menu ul{list-style:none;margin:12px 0 0;padding:0}
+#mobile-menu li a{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font:700 clamp(30px,9vw,40px)/1.05 var(--sans);letter-spacing:-.045em}
+#mobile-menu li a span{font:500 12.5px var(--mono);letter-spacing:.1em;color:var(--glow)}
+#mobile-menu li a:hover,#mobile-menu li a:focus-visible{color:var(--glow)}
+#mobile-menu .pill{margin-top:28px;align-self:flex-start}
+@media (min-width:861px){#mobile-menu{display:none!important}}
+
 /* hero */
 .hero{position:relative;overflow:hidden;padding:clamp(56px,10vh,110px) 22px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero::before{content:"";position:absolute;left:50%;top:-10%;width:min(1100px,140vw);height:720px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(220,207,180,.13),transparent 70%);pointer-events:none}
-.avatar{position:relative;width:clamp(132px,13vw,176px);aspect-ratio:4/5;margin:0 0 26px;padding:6px;background:#0b0b0c;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(220,207,180,.10),0 24px 70px -18px rgba(220,207,180,.28)}
-.avatar img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid rgba(255,255,255,.06)}
+/* hero photo: no frame, edges fade into the page */
+@keyframes photoIn{0%{opacity:0}to{opacity:1}}
+.hero-photo{position:relative;z-index:0;width:260px;margin:0 0 -64px;animation:photoIn 1.4s var(--ease) both}
+.hero-photo::before{content:"";position:absolute;z-index:-1;left:50%;top:4%;width:170%;height:78%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(220,207,180,.09),rgba(220,207,180,.03) 55%,transparent 75%);pointer-events:none}
+.hero-photo img{display:block;width:100%;height:auto;object-fit:cover;object-position:center top;filter:brightness(.94) contrast(1.03);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 55%,transparent 100%),linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 55%,transparent 100%),linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%);
+  mask-composite:intersect}
 .eyebrow{margin:0 0 18px;font:600 clamp(17px,1.6vw,21px)/1.2 var(--sans);color:var(--glow)}
+.hero .eyebrow{position:relative;z-index:1;text-shadow:0 0 2px #000,0 1px 14px #000}
+@media (max-width:640px){.hero-photo{width:200px;margin-bottom:-48px}}
 .hero h1{position:relative;margin:0;max-width:13ch;font:700 clamp(46px,9vw,132px)/.92 var(--sans);letter-spacing:-.055em;text-wrap:balance}
 .hero h1 span{color:var(--text-dim)}
 .lede{position:relative;margin:28px 0 0;max-width:36ch;font-size:clamp(18px,1.9vw,24px);line-height:1.38;color:var(--text-2);text-wrap:balance}
@@ -113,7 +139,7 @@ summary::-webkit-details-marker{display:none}
 .log{margin-top:auto;font:400 12.5px/1.7 var(--mono);color:var(--text-3);gap:0}
 .log .g{color:var(--ok)}
 .log .y{color:var(--glow)}
-@media (max-width:640px){.body nav{display:none}}
+@media (max-width:640px){.body nav{display:none}.log{overflow-x:auto;-webkit-overflow-scrolling:touch}.log>span{white-space:pre}}
 
 /* statement + impact */
 .pain{padding:clamp(110px,20vh,220px) 22px;border-top:1px solid var(--line)}
@@ -247,6 +273,36 @@ footer .by{font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:upp
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;font-size:14px}
 footer nav a{min-height:44px;display:flex;align-items:center;color:var(--text-2);text-decoration:none}
 footer nav a:hover{color:var(--text)}
+
+/* Garuda screenshot: tap to enlarge on phones */
+.screen-wrap{position:relative}
+.zoom-btn{display:none}
+@media (max-width:640px){
+  .zoom-btn{display:inline-flex;align-items:center;gap:8px;position:absolute;right:10px;bottom:10px;height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(0,0,0,.78);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:600 13px var(--sans);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .zoom-btn svg{width:16px;height:16px}
+}
+#shot-dialog{padding:0;border:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;background:#000;color:var(--text)}
+#shot-dialog::backdrop{background:rgba(0,0,0,.9)}
+#shot-dialog .sd-top{height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;border-bottom:1px solid var(--line)}
+#shot-dialog .sd-title{font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+#shot-dialog .sd-pan{height:calc(100% - var(--header) - 44px);overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center}
+#shot-dialog .sd-pan img{display:block;width:1000px;max-width:none;height:auto;margin:0 22px}
+#shot-dialog .sd-hint{height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-3)}
+
+/* phones: larger minimum text, tighter section spacing */
+@media (max-width:640px){
+  .bar .ex,.st .n,.lab,footer .by{font-size:12.5px}
+  .pain{padding:72px 22px}
+  .pain .wrap{gap:56px}
+  .stick{padding:64px 22px}
+  .hl{padding:64px 22px}
+  .hl .wrap{gap:36px}
+  .origin{padding:72px 22px}
+  .origin .wrap{gap:40px}
+  .paper{padding:64px 22px}
+  .cta{padding:88px 22px}
+  footer{min-height:40vh}
+}
 </style>
 </head>
 <body>
@@ -264,13 +320,33 @@ footer nav a:hover{color:var(--text)}
       <a href="#skills">Skills</a>
     </nav>
     <a class="pill" href="#contact">Contact</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
+
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+  <div class="mm-top">
+    <span class="mm-title">Menu</span>
+    <button class="menu-btn mm-close" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="#impact"><span>01</span>Impact</a></li>
+    <li><a href="#garuda"><span>02</span>Garuda</a></li>
+    <li><a href="#work"><span>03</span>Work</a></li>
+    <li><a href="#experience"><span>04</span>Experience</a></li>
+    <li><a href="#skills"><span>05</span>Skills</a></li>
+  </ul>
+  <a class="pill" href="#contact">Contact</a>
+</div>
 
 <main id="top">
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-h">
-    <div class="avatar rise"><img src="assets/tataji-portrait.webp" width="400" height="500" alt="Tataji Gulamajji" fetchpriority="high"></div>
+    <div class="hero-photo"><img src="assets/tataji-portrait.webp" width="520" height="650" alt="Tataji Gulamajji" fetchpriority="high"></div>
     <p class="rise eyebrow" style="animation-delay:60ms">Tataji Gulamajji · Full Stack Developer</p>
     <h1 id="hero-h" class="rise" style="animation-delay:120ms">Lending systems. <span>And the agents that build them.</span></h1>
     <p class="rise lede" style="animation-delay:180ms">Nearly 4 years building enterprise lending platforms with Java, Spring Boot, React and Microservices for HDFC, Kotak, Poonawalla and Bajaj Finance.</p>
@@ -383,7 +459,13 @@ footer nav a:hover{color:var(--text)}
               </div>
             </div>
             <div class="col">
-              <a class="screen" href="https://github.com/tony079/agentic-sdlc-platform" target="_blank" rel="noopener" aria-label="Garuda source code on GitHub"><img src="assets/garuda-sign-in.webp" width="1200" height="723" alt="" loading="lazy"></a>
+              <div class="screen-wrap">
+                <a class="screen" href="https://github.com/tony079/agentic-sdlc-platform" target="_blank" rel="noopener" aria-label="Garuda source code on GitHub"><img src="assets/garuda-sign-in.webp" width="1200" height="723" alt="" loading="lazy"></a>
+                <button class="zoom-btn" type="button" aria-haspopup="dialog" aria-controls="shot-dialog">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                  Enlarge screenshot
+                </button>
+              </div>
             </div>
           </div>
           <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Spring Security</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Docker</span><span>Azure OpenAI</span><span>GCP</span></div>
@@ -535,6 +617,68 @@ footer nav a:hover{color:var(--text)}
     <a href="#top">Back to top</a>
   </nav>
 </footer>
+
+<dialog id="shot-dialog" aria-label="Garuda sign-in screen, full size">
+  <div class="sd-top">
+    <span class="sd-title">Garuda · sign-in screen</span>
+    <button class="menu-btn sd-close" type="button" aria-label="Close screenshot" style="display:inline-flex;margin:0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sd-pan" tabindex="0" aria-label="Screenshot, scroll sideways to see all of it">
+    <img src="assets/garuda-sign-in.webp" width="1200" height="723" alt="Garuda sign-in screen: product summary on the left, organisation sign-in form on the right" loading="lazy">
+  </div>
+  <p class="sd-hint">Swipe sideways to see the whole screen</p>
+</dialog>
+
+<script>
+/* mobile menu + screenshot lightbox */
+(() => {
+  const btn = document.querySelector('#site-header .menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const closeBtn = menu.querySelector('.mm-close');
+  const root = document.documentElement;
+  const focusables = () => [...menu.querySelectorAll('a[href], button')];
+
+  function openMenu() {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    root.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeMenu(returnFocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    root.style.overflow = '';
+    document.body.style.overflow = '';
+    if (returnFocus) btn.focus();
+  }
+  btn.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu(true));
+  closeBtn.addEventListener('click', () => closeMenu(true));
+  menu.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => closeMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+    if (e.key === 'Tab') {
+      const f = focusables(); const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) closeMenu(false); });
+
+  const dlg = document.getElementById('shot-dialog');
+  const zoom = document.querySelector('.zoom-btn');
+  if (dlg && zoom && dlg.showModal) {
+    zoom.addEventListener('click', () => { dlg.showModal(); document.body.style.overflow = 'hidden'; dlg.querySelector('.sd-close').focus(); });
+    dlg.querySelector('.sd-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { document.body.style.overflow = ''; zoom.focus(); });
+  }
+})();
+</script>
 
 <script>
 (() => {
