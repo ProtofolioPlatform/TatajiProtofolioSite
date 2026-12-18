@@ -75,8 +75,8 @@ summary::-webkit-details-marker{display:none}
 /* hero */
 .hero{position:relative;overflow:hidden;padding:clamp(56px,10vh,110px) 22px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero::before{content:"";position:absolute;left:50%;top:-10%;width:min(1100px,140vw);height:720px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(220,207,180,.13),transparent 70%);pointer-events:none}
-.avatar{position:relative;width:clamp(112px,12vw,148px);aspect-ratio:1;margin:0 0 24px;border-radius:50%;padding:4px;background:linear-gradient(160deg,rgba(220,207,180,.9),rgba(220,207,180,.25));box-shadow:0 0 0 6px rgba(220,207,180,.06),0 18px 60px -10px rgba(220,207,180,.35)}
-.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;filter:saturate(.9) contrast(1.02)}
+.avatar{position:relative;width:clamp(132px,13vw,176px);aspect-ratio:4/5;margin:0 0 26px;padding:6px;background:#0b0b0c;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(220,207,180,.10),0 24px 70px -18px rgba(220,207,180,.28)}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid rgba(255,255,255,.06)}
 .eyebrow{margin:0 0 18px;font:600 clamp(17px,1.6vw,21px)/1.2 var(--sans);color:var(--glow)}
 .hero h1{position:relative;margin:0;max-width:13ch;font:700 clamp(46px,9vw,132px)/.92 var(--sans);letter-spacing:-.055em;text-wrap:balance}
 .hero h1 span{color:var(--text-dim)}
@@ -270,7 +270,7 @@ footer nav a:hover{color:var(--text)}
 <main id="top">
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-h">
-    <div class="avatar rise"><img src="assets/tataji-400.webp" width="400" height="400" alt="Tataji Gulamajji" fetchpriority="high"></div>
+    <div class="avatar rise"><img src="assets/tataji-portrait.webp" width="400" height="500" alt="Tataji Gulamajji" fetchpriority="high"></div>
     <p class="rise eyebrow" style="animation-delay:60ms">Tataji Gulamajji · Full Stack Developer</p>
     <h1 id="hero-h" class="rise" style="animation-delay:120ms">Lending systems. <span>And the agents that build them.</span></h1>
     <p class="rise lede" style="animation-delay:180ms">Nearly 4 years building enterprise lending platforms with Java, Spring Boot, React and Microservices for HDFC, Kotak, Poonawalla and Bajaj Finance.</p>
